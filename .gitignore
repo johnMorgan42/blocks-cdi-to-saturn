@@ -1,0 +1,10 @@
+*.bin
+*.cue
+*.iso
+*.STR
+*.zip
+build*/
+converter/kit.json
+converter/cdi-to-saturn.html
+__pycache__/
+src/ipblobs/
