@@ -488,7 +488,7 @@ function zipParts(files, when = new Date(2026, 11, 23, 12)) {
 }
 
 const $ = id => document.getElementById(id), say = (t, c = '') => { $('say').textContent = t; $('say').className = c; };
-const NAME = 'cdi-to-saturn'; let link = null;
+const NAME = 'CD-i Tetris Saturn'; let link = null;
 const ready = () => { $('go').disabled = !($('cdi').files.length && $('boot').files.length); };
 for (const id of ['cdi', 'boot']) {
   const box = $(id).parentElement; $(id).addEventListener('change', () => { say(''); $('save').hidden = true; ready(); });
