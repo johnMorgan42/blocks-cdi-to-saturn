@@ -22,4 +22,5 @@ u32 read_pad(void);                     /* buttons held now, B_* */
 void set_palette(int bank, const u32 *rgb, int n);
 void video_in_front(int on);            /* 1: layer 1 covers layer 0, and its colour 0 is see-through */
 void set_brightness(int b);             /* 0 black .. 32 normal */
+void irq_restore(void);                 /* after the BIOS's save-memory routines */
 #endif
