@@ -32,8 +32,11 @@ All ten scenes with their video and music, the intro, and three ways to play: Cl
 
 On the menu, L and R change the mode and Y shows the high scores. Start pauses. A+B+C+Start returns to the menu.
 
+## Box art
+There are [fan-made Japanese and US covers](box-art) to print for your own case.
+
 ## What is and isn't in here
-There are no pictures, video, music or program code from the original, and no Sega code. The program was written for this project. Its classic rules, and the routines that read the disc, were worked out by studying the original program, so this is not a clean-room rewrite.
+The converter and source code contain no pictures, video, music or program code from the original, and no Sega code. The one exception in this project is the [box art](box-art), whose back covers have small screenshots showing the original's scenes and artwork. The program was written for this project. Its classic rules, and the routines that read the disc, were worked out by studying the original program, so this is not a clean-room rewrite.
 
 ## Tested on
 Earlier builds were played on a MiSTer and in the Ymir emulator. The converter was tested in Chrome, and its output in Yabause and Ymir's emulation code without a console BIOS. It has not been tested on a real Saturn.
