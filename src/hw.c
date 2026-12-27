@@ -65,7 +65,9 @@ void hw_init(void) {
   u32 i;
   /* A 352-wide picture needs the faster system clock. The BIOS routine at 0x320
      switches it (and resets the video chips); 0x324 holds the current setting. */
-  if (*(volatile u32 *)0x26000324 != 1) (*(void (**)(int))0x26000320)(1);
+  /* Always: after some restarts on a real Saturn 0x324 said 1 while the clock was the slower
+     one, and the 352-wide picture rolled on the TV (now and then, not every time). */
+  (*(void (**)(int))0x26000320)(1);
   *(volatile u8 *)0xFFFFFE92 = 0x10; *(volatile u8 *)0xFFFFFE92 = 0x01;   /* cache: empty, then on */
   stream_boot();
   for (i = 0; i < 0x120; i += 2) VDP2(i) = 0;
@@ -94,9 +96,21 @@ void hw_init(void) {
   vectors[0x40] = (u32)vblank; vectors[0x41] = (u32)vblank_end;
   __asm__ volatile ("ldc %0,vbr" :: "r"(vectors));
   *(volatile u16 *)0xFFFFFEE0 = 1;      /* interrupts bring their own vector number */
-  SCU(0xA4) = 0; UNMASK();
+  SCU(0xA4) = 0; *(volatile u32 *)0x26000348 = 0xBFFC; UNMASK();     /* the BIOS's copy of the mask too: see irq_restore */
   __asm__ volatile ("ldc %0,sr" :: "r"(0));
   if (!is_pal) is_pal = refresh_is_50hz();
+}
+/* On a real Saturn the BIOS's save-memory routines leave the interrupts off: the V-blank
+   handler never ran again, so clock60 stopped and the intro waited for ever on a black
+   screen (emulators carry on). Put ours back as hw_init left them. The BIOS keeps its own
+   copy of the SCU's mask at 0x06000348 and writes it back when it changes the mask, so
+   ours goes there as well. */
+void irq_restore(void) {
+  __asm__ volatile ("ldc %0,sr" :: "r"(0xF0));
+  __asm__ volatile ("ldc %0,vbr" :: "r"(vectors));
+  *(volatile u16 *)0xFFFFFEE0 = 1;
+  *(volatile u32 *)0x26000348 = 0xBFFC; UNMASK();
+  __asm__ volatile ("ldc %0,sr" :: "r"(0));
 }
 void wait_until(u32 t) { while ((int)(clock60 - t) < 0) stream_poll(); }
 void wait_60ths(u32 n) { wait_until(clock60 + n); }

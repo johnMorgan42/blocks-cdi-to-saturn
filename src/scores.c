@@ -31,7 +31,7 @@ static void begin(void) {               /* the reset button must stay off while 
   BUP_INIT(library, workspace, device);
   connected = device[0].id != 0;        /* the first is the memory inside the console */
 }
-static void end(void) { smpc_command(0x1A); pad_pause(0); }
+static void end(void) { irq_restore(); smpc_command(0x1A); pad_pause(0); }
 static u32 checksum(u32 size) {
   const u8 *p = (const u8 *)file.table; u32 i, s = 0x54455452;
   for (i = 0; i < size - (sizeof file - sizeof file.table); i++) s = (s << 5 | s >> 27) ^ p[i];
